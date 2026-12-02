@@ -1,0 +1,29 @@
+{
+  "recipient": "小满",
+  "color": "#d27592",
+  "body": "愿你新的一岁，有热爱的事，也有慢慢享受它的时间。生日快乐！",
+  "sender": "小禾",
+  "photos": [
+    {
+      "path": "../../assets/site/b96cb4daeeb3dffc.jpeg",
+      "caption": "愿新的一岁，身边总有像小猫小狗一样亲昵的陪伴。"
+    },
+    {
+      "path": "../../assets/site/2100b3ea8ed396e9.jpeg",
+      "caption": "愿你桌上常有鲜花和甜点，心里常有值得庆祝的小事。"
+    },
+    {
+      "path": "../../assets/site/8997e3dedf66de1b.jpeg",
+      "caption": "愿你吹灭草莓蛋糕上的烛光时，许下的愿望都慢慢成真。"
+    },
+    {
+      "path": "../../assets/site/7b863d9d42c68063.jpeg",
+      "caption": "愿你拆开的每份礼物，都藏着一个人的惦记。"
+    },
+    {
+      "path": "../../assets/site/a9d490c35d76fd89.jpeg",
+      "caption": "愿你的心愿，像彩色气球一样越飞越高。"
+    }
+  ],
+  "birthday": "1201"
+}

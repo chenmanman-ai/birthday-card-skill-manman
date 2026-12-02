@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__NAME__，生日快乐！</title><style>*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:linear-gradient(150deg,#fff3f5,#ecc1ce 60%,#d27592);color:#653749;font:16px system-ui}form{width:min(88vw,390px);padding:44px 30px;background:#fffaf8;border-radius:24px;text-align:center}h1{font-size:26px;margin:0 0 28px}input,button{width:100%;padding:14px;border-radius:12px;font:inherit}input{border:1px solid #dec7ce;text-align:center}button{margin-top:14px;border:0;color:white;background:#a74b6c}p:empty{display:none}
+body{background:#f8e4dc}body:before{content:'';position:fixed;inset:0;margin:auto;width:min(100%,560px);background:url(/f2eb90e1b8517b2f.webp) center/100% 100% no-repeat;pointer-events:none}
+form{position:relative;width:min(80vw,370px);background:#fff9f2e8;border:1px solid #ebcec4;box-shadow:0 8px 28px #a1675814}h1{color:#844e4c}button{background:#aa5969}
+h1{font-size:clamp(18px,6vw,26px)}h1 span{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><form><h1><span>__NAME__，</span><wbr><span>生日快乐！</span></h1><input aria-label="输入生日密码" placeholder="输入生日密码" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" required><button>领取生日惊喜</button><p role="status"></p></form><audio id="melody" src="/656e413977312475.mp3" preload="auto" loop></audio><script>
+window.birthdayMusic=document.querySelector("#melody");document.head.append(window.birthdayMusic);
+document.querySelector('form').onsubmit=async e=>{
+ e.preventDefault();const button=document.querySelector('button'),status=document.querySelector('p');button.disabled=true;button.textContent='正在开启…';
+ const music=window.birthdayMusic;music.muted=true;music.defaultPlaybackRate=music.playbackRate=.73;music.play().catch(()=>{});
+ try{const response=await fetch('/unlock',{method:'POST',body:document.querySelector('input').value});
+ if(!response.ok){music.pause();status.textContent=response.status===403?'密码不正确，请再试一次':'暂时无法领取，请稍后再试';return}
+ const html=await response.text();const page=new DOMParser().parseFromString(html,'text/html');
+ document.head.querySelector('style').replaceWith(...page.querySelectorAll('style'));document.body.replaceChildren();
+ const script=document.createElement('script');script.textContent=page.querySelector('script').textContent;document.body.append(script)
+ }catch{music.pause();status.textContent='网络连接失败，请重试'}finally{button.disabled=false;button.textContent='领取生日惊喜'}
+};
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+</script></html>
